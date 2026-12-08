@@ -35,7 +35,10 @@ import {
   Eye,
   EyeOff,
   UserCog,
-  Lock
+  Lock,
+  FileDown,
+  FileUp,
+  Tag
 } from 'lucide-react';
 import {
   BarChart,
@@ -49,8 +52,9 @@ import {
 } from 'recharts';
 
 // ============================================================================
-// KONSTANTA & DATA AWAL (MULTI-GURU + SDN ROHAM RAYA - BAHASA BANJAR)
+// KONSTANTA & VERSI APLIKASI (V.1.1)
 // ============================================================================
+const APP_VERSION = 'V.1.1';
 const STORAGE_KEY_PREFIX = 'analisis_butir_soal_guru_v4_';
 const LEGACY_STORAGE_KEY = 'analisis_butir_soal_multi_mapel_v3';
 const AUTH_STORAGE_KEY = 'analisis_butir_soal_auth_v2';
@@ -201,6 +205,246 @@ const INITIAL_PACKAGES = [
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 // ============================================================================
+// KOMPONEN ILUSTRASI BANNER SEKOLAH (SDN ROHAM RAYA) UNTUK HALAMAN LOGIN
+// ============================================================================
+function SchoolHeroIllustration() {
+  return (
+    <div className="relative w-full h-full min-h-[340px] bg-gradient-to-b from-[#0066e6] via-[#1289f8] to-[#5ec2ff] flex flex-col justify-between overflow-hidden select-none text-white">
+      {/* Awan Latar Belakang */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        viewBox="0 0 600 620"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        {/* Awan Kiri & Kanan */}
+        <g fill="#ffffff" opacity="0.88">
+          <circle cx="65" cy="245" r="32" />
+          <circle cx="95" cy="235" r="40" />
+          <circle cx="132" cy="248" r="28" />
+          <rect x="65" y="245" width="67" height="32" />
+
+          <circle cx="465" cy="238" r="28" />
+          <circle cx="498" cy="226" r="42" />
+          <circle cx="536" cy="240" r="30" />
+          <rect x="465" y="238" width="71" height="32" />
+        </g>
+
+        {/* Pepohonan Hijau di Samping Sekolah */}
+        <g fill="#2d9e44">
+          <circle cx="48" cy="370" r="46" />
+          <circle cx="98" cy="382" r="38" />
+          <circle cx="505" cy="382" r="38" />
+          <circle cx="552" cy="368" r="46" />
+        </g>
+        <g fill="#45b854">
+          <circle cx="42" cy="358" r="32" />
+          <circle cx="555" cy="358" r="32" />
+        </g>
+
+        {/* Gedung Sekolah SDN Roham Raya */}
+        <g>
+          {/* Atap Sayap Kiri & Kanan */}
+          <polygon points="85,365 130,318 470,318 515,365" fill="#e86424" />
+          <polygon points="85,365 130,318 470,318 515,365" fill="none" stroke="#c24914" strokeWidth="3" />
+
+          {/* Dinding Utama Gedung */}
+          <rect x="105" y="365" width="390" height="92" fill="#ffe6a3" stroke="#d9b466" strokeWidth="2" />
+
+          {/* Jendela Kiri */}
+          <rect x="132" y="384" width="36" height="44" rx="2" fill="#3a86c9" stroke="#9e5a24" strokeWidth="4" />
+          <line x1="150" y1="384" x2="150" y2="428" stroke="#9e5a24" strokeWidth="3" />
+          <line x1="132" y1="406" x2="168" y2="406" stroke="#9e5a24" strokeWidth="3" />
+
+          <rect x="184" y="384" width="36" height="44" rx="2" fill="#3a86c9" stroke="#9e5a24" strokeWidth="4" />
+          <line x1="202" y1="384" x2="202" y2="428" stroke="#9e5a24" strokeWidth="3" />
+          <line x1="184" y1="406" x2="220" y2="406" stroke="#9e5a24" strokeWidth="3" />
+
+          {/* Jendela Kanan */}
+          <rect x="380" y="384" width="36" height="44" rx="2" fill="#3a86c9" stroke="#9e5a24" strokeWidth="4" />
+          <line x1="398" y1="384" x2="398" y2="428" stroke="#9e5a24" strokeWidth="3" />
+          <line x1="380" y1="406" x2="416" y2="406" stroke="#9e5a24" strokeWidth="3" />
+
+          <rect x="432" y="384" width="36" height="44" rx="2" fill="#3a86c9" stroke="#9e5a24" strokeWidth="4" />
+          <line x1="450" y1="384" x2="450" y2="428" stroke="#9e5a24" strokeWidth="3" />
+          <line x1="432" y1="406" x2="468" y2="406" stroke="#9e5a24" strokeWidth="3" />
+
+          {/* Teras Tengah & Segitiga Atap Tengah */}
+          <polygon points="232,368 300,310 368,368" fill="#f7a825" stroke="#c24914" strokeWidth="4" />
+          <circle cx="300" cy="345" r="13" fill="#ffffff" stroke="#9e5a24" strokeWidth="3" />
+          <line x1="300" y1="345" x2="300" y2="337" stroke="#334155" strokeWidth="2" />
+          <line x1="300" y1="345" x2="306" y2="345" stroke="#334155" strokeWidth="2" />
+
+          {/* Pintu Utama */}
+          <rect x="246" y="368" width="108" height="89" fill="#fff0c2" />
+          <rect x="268" y="392" width="64" height="65" fill="#7c431d" stroke="#52290e" strokeWidth="3" />
+          <line x1="300" y1="392" x2="300" y2="457" stroke="#52290e" strokeWidth="3" />
+        </g>
+
+        {/* Halaman Rumput Hijau */}
+        <rect x="0" y="455" width="600" height="165" fill="#4ab83b" />
+        <path d="M 0,468 Q 150,455 300,468 T 600,468 L 600,620 L 0,620 Z" fill="#5cc944" />
+
+        {/* Jalan Setapak ke Pintu Sekolah */}
+        <polygon points="255,455 345,455 415,595 185,595" fill="#edd3a3" />
+
+        {/* Tiang Bendera & Bendera Merah Putih */}
+        <rect x="298" y="255" width="4" height="218" fill="#cbd5e1" />
+        <circle cx="300" cy="253" r="5" fill="#facc15" />
+        <path d="M 302,260 Q 325,254 348,262 L 348,278 Q 325,270 302,278 Z" fill="#dc2626" />
+        <path d="M 302,278 Q 325,270 348,278 L 348,294 Q 325,286 302,294 Z" fill="#ffffff" />
+
+        {/* Semak Bunga Kiri & Kanan */}
+        <g>
+          <ellipse cx="62" cy="512" rx="58" ry="26" fill="#2f8e36" />
+          <circle cx="35" cy="505" r="5" fill="#facc15" />
+          <circle cx="62" cy="498" r="5" fill="#f43f5e" />
+          <circle cx="88" cy="508" r="5" fill="#fb923c" />
+
+          <ellipse cx="538" cy="512" rx="58" ry="26" fill="#2f8e36" />
+          <circle cx="512" cy="508" r="5" fill="#facc15" />
+          <circle cx="538" cy="498" r="5" fill="#f43f5e" />
+          <circle cx="565" cy="505" r="5" fill="#fb923c" />
+        </g>
+
+        {/* Karakter Siswa SD Putra (Seragam Merah Putih Semangat) */}
+        <g transform="translate(132, 345)">
+          {/* Tas Ransel Biru */}
+          <rect x="18" y="88" width="64" height="58" rx="14" fill="#1d4ed8" />
+          {/* Lengan Kiri Mengangkat Tangan */}
+          <path d="M 28,95 L 8,56 L 24,48 L 40,86 Z" fill="#ffffff" />
+          <circle cx="14" cy="46" r="11" fill="#f8c9a8" />
+          {/* Lengan Kanan */}
+          <path d="M 74,95 L 92,118 L 78,128 L 62,104 Z" fill="#ffffff" />
+          <circle cx="86" cy="124" r="10" fill="#f8c9a8" />
+          {/* Kemeja Putih & Dasi Merah */}
+          <rect x="28" y="86" width="46" height="54" rx="8" fill="#ffffff" />
+          <polygon points="51,88 45,122 51,130 57,122" fill="#dc2626" />
+          {/* Celana Merah SD */}
+          <rect x="28" y="136" width="46" height="36" rx="6" fill="#dc2626" />
+          <rect x="28" y="135" width="46" height="6" fill="#1e293b" />
+          {/* Kaki & Sepatu Hitam */}
+          <rect x="33" y="172" width="12" height="22" fill="#f8c9a8" />
+          <rect x="57" y="172" width="12" height="22" fill="#f8c9a8" />
+          <rect x="33" y="186" width="12" height="10" fill="#ffffff" />
+          <rect x="57" y="186" width="12" height="10" fill="#ffffff" />
+          <ellipse cx="37" cy="200" rx="14" ry="8" fill="#1e293b" />
+          <ellipse cx="65" cy="200" rx="14" ry="8" fill="#1e293b" />
+          {/* Kepala & Wajah Ceria */}
+          <circle cx="51" cy="52" r="34" fill="#f8c9a8" />
+          <path d="M 17,48 C 17,16 85,16 85,48 C 78,30 62,28 51,33 C 40,28 24,30 17,48 Z" fill="#4a2c18" />
+          <circle cx="39" cy="52" r="4.5" fill="#1e293b" />
+          <circle cx="63" cy="52" r="4.5" fill="#1e293b" />
+          <circle cx="40.5" cy="50.5" r="1.5" fill="#ffffff" />
+          <circle cx="64.5" cy="50.5" r="1.5" fill="#ffffff" />
+          <path d="M 41,64 Q 51,76 61,64 Z" fill="#e11d48" />
+        </g>
+
+        {/* Karakter Siswi SD Putri Berhijab (Seragam Merah Putih Semangat) */}
+        <g transform="translate(362, 345)">
+          {/* Tas Ransel Pink */}
+          <rect x="20" y="90" width="62" height="56" rx="14" fill="#ec4899" />
+          {/* Lengan Kiri */}
+          <path d="M 28,96 L 10,120 L 24,130 L 40,104 Z" fill="#ffffff" />
+          <circle cx="15" cy="126" r="10" fill="#f8c9a8" />
+          {/* Lengan Kanan Mengangkat Tangan */}
+          <path d="M 74,95 L 94,56 L 78,48 L 62,86 Z" fill="#ffffff" />
+          <circle cx="88" cy="46" r="11" fill="#f8c9a8" />
+          {/* Kemeja Putih & Dasi Merah */}
+          <rect x="28" y="88" width="46" height="50" rx="8" fill="#ffffff" />
+          <polygon points="51,90 45,120 51,128 57,120" fill="#dc2626" />
+          {/* Rok Merah SD */}
+          <polygon points="28,136 74,136 82,178 20,178" fill="#dc2626" />
+          <rect x="28" y="135" width="46" height="6" fill="#1e293b" />
+          {/* Kaki & Sepatu Hitam */}
+          <rect x="35" y="178" width="11" height="18" fill="#f8c9a8" />
+          <rect x="56" y="178" width="11" height="18" fill="#f8c9a8" />
+          <rect x="35" y="188" width="11" height="9" fill="#ffffff" />
+          <rect x="56" y="188" width="11" height="9" fill="#ffffff" />
+          <ellipse cx="39" cy="200" rx="13" ry="8" fill="#1e293b" />
+          <ellipse cx="63" cy="200" rx="13" ry="8" fill="#1e293b" />
+          {/* Hijab Putih */}
+          <path d="M 14,54 C 14,12 88,12 88,54 L 84,96 Q 51,106 18,96 Z" fill="#ffffff" stroke="#e2e8f0" strokeWidth="2" />
+          {/* Wajah Ceria */}
+          <circle cx="51" cy="54" r="28" fill="#f8c9a8" />
+          <circle cx="40" cy="53" r="4.2" fill="#1e293b" />
+          <circle cx="62" cy="53" r="4.2" fill="#1e293b" />
+          <circle cx="41.5" cy="51.5" r="1.5" fill="#ffffff" />
+          <circle cx="63.5" cy="51.5" r="1.5" fill="#ffffff" />
+          <path d="M 42,64 Q 51,75 60,64 Z" fill="#e11d48" />
+        </g>
+
+        {/* Pita Gelombang Kuning & Biru Tua di Bagian Bawah */}
+        <path d="M 0,565 Q 160,535 320,575 T 600,565 L 600,620 L 0,620 Z" fill="#facc15" />
+        <path d="M 0,582 Q 160,552 320,590 T 600,580 L 600,620 L 0,620 Z" fill="#0055cc" />
+      </svg>
+
+      {/* Konten Atas: Lambang Segilima & Judul SDN Roham Raya */}
+      <div className="relative z-10 px-6 pt-6 pb-4 text-center flex flex-col items-center">
+        {/* Emblem Segilima Sekolah */}
+        <div className="w-24 h-24 mb-2 drop-shadow-md">
+          <svg viewBox="0 0 120 120" className="w-full h-full">
+            <polygon
+              points="60,6 112,44 92,108 28,108 8,44"
+              fill="#38bdf8"
+              stroke="#dc2626"
+              strokeWidth="6"
+            />
+            <text
+              x="60"
+              y="32"
+              textAnchor="middle"
+              fill="#0f172a"
+              fontSize="7.2"
+              fontWeight="800"
+            >
+              SD NEGERI ROHAM RAYA
+            </text>
+            {/* Buku Terbuka & Tunas */}
+            <path d="M 36,68 Q 48,62 60,68 Q 72,62 84,68 L 84,84 Q 72,78 60,84 Q 48,78 36,84 Z" fill="#ffffff" stroke="#15803d" strokeWidth="2" />
+            <line x1="60" y1="66" x2="60" y2="42" stroke="#15803d" strokeWidth="3.5" />
+            <ellipse cx="52" cy="48" rx="8" ry="4.5" transform="rotate(-25 52 48)" fill="#16a34a" />
+            <ellipse cx="68" cy="48" rx="8" ry="4.5" transform="rotate(25 68 48)" fill="#16a34a" />
+            <ellipse cx="60" cy="39" rx="5" ry="7" fill="#22c55e" />
+            {/* Padi & Kapas */}
+            <path d="M 32,86 Q 24,68 34,50" fill="none" stroke="#facc15" strokeWidth="3" strokeDasharray="4,2" />
+            <path d="M 88,86 Q 96,68 86,50" fill="none" stroke="#ffffff" strokeWidth="3" strokeDasharray="4,2" />
+            <text
+              x="60"
+              y="101"
+              textAnchor="middle"
+              fill="#0f172a"
+              fontSize="7"
+              fontWeight="800"
+            >
+              KEC. WANARAYA
+            </text>
+          </svg>
+        </div>
+
+        {/* Garis Kuning Horizontal */}
+        <div className="w-full max-w-xs h-1 bg-yellow-300 rounded-full mb-3 shadow-2xs" />
+
+        <h2
+          className="text-2xl sm:text-3xl font-black tracking-tight text-white"
+          style={{ textShadow: '0 2px 6px rgba(0,35,95,0.55)' }}
+        >
+          SDN Roham Raya
+        </h2>
+        <p
+          className="text-xs sm:text-sm font-extrabold italic text-white mt-0.5 tracking-wide"
+          style={{ textShadow: '0 1px 4px rgba(0,35,95,0.6)' }}
+        >
+          Berprestasi, Berkarakter, dan Berbudaya
+        </p>
+      </div>
+
+      {/* Spacer agar ilustrasi siswa & gedung sekolah terlihat utuh */}
+      <div className="h-56 sm:h-64" />
+    </div>
+  );
+}
+
+// ============================================================================
 // KOMPONEN HELPER PEMILIH KELAS (1-6), SEMESTER (1-2), & TAHUN PELAJARAN
 // ============================================================================
 function ClassSemesterSelector({
@@ -303,7 +547,7 @@ function AcademicYearInput({ value, onChange, listId }) {
 }
 
 // ============================================================================
-// KOMPONEN HALAMAN LOGIN & REGISTRASI AKUN GURU (BERSIH & TERISOLASI PER AKUN)
+// KOMPONEN HALAMAN LOGIN & REGISTRASI AKUN GURU (DENGAN ILUSTRASI & VERSI)
 // ============================================================================
 function LoginScreen({
   teachers,
@@ -343,7 +587,9 @@ function LoginScreen({
     );
 
     if (!matched) {
-      setAuthError('Akun guru tidak ditemukan. Periksa username/NIP atau silakan buat akun baru di tab Daftar Guru Baru.');
+      setAuthError(
+        'Akun guru tidak ditemukan. Periksa username/NIP atau silakan buat akun baru di tab Daftar Baru.'
+      );
       return;
     }
 
@@ -400,261 +646,288 @@ function LoginScreen({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-teal-50/40 to-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
-      <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-md">
-        {/* Header Identitas Aplikasi */}
-        <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
-            <Calculator className="w-6 h-6" />
-          </div>
-          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-            Analisis Butir Soal & Hasil Ulangan
-          </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Setiap guru memiliki akun & penyimpanan data analisis tersendiri
-          </p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-sky-50/60 to-teal-50/50 flex flex-col items-center justify-center p-4 sm:p-6">
+      <div className="max-w-4xl w-full bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        {/* KOLOM KIRI: ILUSTRASI SEKOLAH SDN ROHAM RAYA */}
+        <div className="md:col-span-5 relative">
+          <SchoolHeroIllustration />
         </div>
 
-        {/* Switcher Login / Daftar / Admin */}
-        <div className="grid grid-cols-3 bg-slate-100 p-1 rounded-xl mb-6 gap-1">
-          <button
-            type="button"
-            onClick={() => {
-              setAuthTab('login');
-              setAuthError('');
-            }}
-            className={`flex items-center justify-center gap-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
-              authTab === 'login'
-                ? 'bg-white text-teal-800 shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <LogIn className="w-3.5 h-3.5" />
-            Masuk Guru
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setAuthTab('register');
-              setAuthError('');
-            }}
-            className={`flex items-center justify-center gap-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
-              authTab === 'register'
-                ? 'bg-white text-teal-800 shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <UserPlus className="w-3.5 h-3.5" />
-            Daftar Baru
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setAuthTab('admin');
-              setAuthError('');
-            }}
-            className={`flex items-center justify-center gap-1 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
-              authTab === 'admin'
-                ? 'bg-slate-900 text-white shadow-2xs'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <UserCog className="w-3.5 h-3.5" />
-            Menu Admin
-          </button>
-        </div>
+        {/* KOLOM KANAN: FORM LOGIN / DAFTAR / ADMIN */}
+        <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            {/* Baris Badge Versi di Pojok Atas Form */}
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="inline-flex items-center gap-2">
+                <div className="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-2xs">
+                  <Calculator className="w-4 h-4" />
+                </div>
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                  Sistem Evaluasi Guru
+                </span>
+              </div>
+              <span
+                title="Versi Aplikasi Terbaru"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200 shadow-2xs"
+              >
+                <Tag className="w-3 h-3 text-teal-600" />
+                {APP_VERSION}
+              </span>
+            </div>
 
-        {authError && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-            <span>{authError}</span>
+            {/* Judul Aplikasi */}
+            <div className="mb-5">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Analisis Butir Soal & Hasil Ulangan
+              </h1>
+              <p className="text-xs text-slate-500 mt-1">
+                Masuk menggunakan akun guru masing-masing untuk mengelola nilai & analisis soal
+              </p>
+            </div>
+
+            {/* Switcher Login / Daftar / Admin */}
+            <div className="grid grid-cols-3 bg-slate-100 p-1 rounded-xl mb-5 gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthTab('login');
+                  setAuthError('');
+                }}
+                className={`flex items-center justify-center gap-1.5 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
+                  authTab === 'login'
+                    ? 'bg-white text-teal-800 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                Masuk Guru
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthTab('register');
+                  setAuthError('');
+                }}
+                className={`flex items-center justify-center gap-1.5 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
+                  authTab === 'register'
+                    ? 'bg-white text-teal-800 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                Daftar Baru
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuthTab('admin');
+                  setAuthError('');
+                }}
+                className={`flex items-center justify-center gap-1.5 py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
+                  authTab === 'admin'
+                    ? 'bg-slate-900 text-white shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <UserCog className="w-3.5 h-3.5" />
+                Menu Admin
+              </button>
+            </div>
+
+            {authError && (
+              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            {authTab === 'login' && (
+              <form onSubmit={handleLoginSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Username / NIP / Nama Guru
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={identifier}
+                    onChange={(e) => setIdentifier(e.target.value)}
+                    placeholder="Masukkan username atau NIP Anda"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Kata Sandi / PIN
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="password"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Masukkan kata sandi atau PIN"
+                      className="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none"
+                    />
+                    <KeyRound className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" />
+                  Masuk ke Dashboard Guru
+                </button>
+              </form>
+            )}
+
+            {authTab === 'register' && (
+              <form onSubmit={handleRegisterSubmit} className="space-y-3 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">
+                      Nama Lengkap & Gelar <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={regForm.namaGuru}
+                      onChange={(e) => setRegForm({ ...regForm, namaGuru: e.target.value })}
+                      placeholder="Contoh: Siti Aminah, S.Pd"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">
+                      Username Login <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={regForm.username}
+                      onChange={(e) => setRegForm({ ...regForm, username: e.target.value })}
+                      placeholder="Contoh: sitiaminah"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none font-mono"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">NIP (Opsional)</label>
+                    <input
+                      type="text"
+                      value={regForm.nip}
+                      onChange={(e) => setRegForm({ ...regForm, nip: e.target.value })}
+                      placeholder="199201012025012001"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">
+                      Kata Sandi / PIN <span className="text-rose-600">*</span>
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={regForm.password}
+                      onChange={(e) => setRegForm({ ...regForm, password: e.target.value })}
+                      placeholder="Buat kata sandi / PIN"
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">Nama Sekolah</label>
+                    <input
+                      type="text"
+                      value={regForm.namaSekolah}
+                      onChange={(e) => setRegForm({ ...regForm, namaSekolah: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-700 mb-1">Kepala Sekolah</label>
+                    <input
+                      type="text"
+                      value={regForm.kepalaSekolah}
+                      onChange={(e) => setRegForm({ ...regForm, kepalaSekolah: e.target.value })}
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-4 mt-1 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  Daftar & Masuk Akun Guru
+                </button>
+              </form>
+            )}
+
+            {authTab === 'admin' && (
+              <form onSubmit={handleAdminSubmit} className="space-y-4">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+                  Khusus <strong>Administrator / Tim IT Sekolah</strong> untuk mengelola akun guru,
+                  mengecek kata sandi, serta melakukan reset password.
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Username Admin
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={adminUser}
+                    onChange={(e) => setAdminUser(e.target.value)}
+                    placeholder="Masukkan username admin"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-800 outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Kata Sandi Admin
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="password"
+                      required
+                      value={adminPass}
+                      onChange={(e) => setAdminPass(e.target.value)}
+                      placeholder="Masukkan kata sandi admin"
+                      className="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-800 outline-none"
+                    />
+                    <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  Masuk Panel Admin Sekolah
+                </button>
+              </form>
+            )}
           </div>
-        )}
 
-        {authTab === 'login' && (
-          <form onSubmit={handleLoginSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Username / NIP / Nama Guru
-              </label>
-              <input
-                type="text"
-                required
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="Masukkan username atau NIP Anda"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none"
-              />
+          {/* Footer Bawah Form */}
+          <div className="mt-6 pt-4 border-t border-slate-100 text-center space-y-1">
+            <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+              <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
+              <span>Data nilai & kunci jawaban terpisah aman pada masing-masing akun</span>
             </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Kata Sandi / PIN
-              </label>
-              <div className="relative">
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Masukkan kata sandi atau PIN"
-                  className="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none"
-                />
-                <KeyRound className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <LogIn className="w-4 h-4" />
-              Masuk ke Dashboard Guru
-            </button>
-          </form>
-        )}
-
-        {authTab === 'register' && (
-          <form onSubmit={handleRegisterSubmit} className="space-y-3 text-xs">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Nama Lengkap & Gelar <span className="text-rose-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={regForm.namaGuru}
-                  onChange={(e) => setRegForm({ ...regForm, namaGuru: e.target.value })}
-                  placeholder="Contoh: Siti Aminah, S.Pd"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Username Login <span className="text-rose-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={regForm.username}
-                  onChange={(e) => setRegForm({ ...regForm, username: e.target.value })}
-                  placeholder="Contoh: sitiaminah"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none font-mono"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">NIP (Opsional)</label>
-                <input
-                  type="text"
-                  value={regForm.nip}
-                  onChange={(e) => setRegForm({ ...regForm, nip: e.target.value })}
-                  placeholder="199201012025012001"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">
-                  Kata Sandi / PIN <span className="text-rose-600">*</span>
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={regForm.password}
-                  onChange={(e) => setRegForm({ ...regForm, password: e.target.value })}
-                  placeholder="Buat kata sandi / PIN"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">Nama Sekolah</label>
-                <input
-                  type="text"
-                  value={regForm.namaSekolah}
-                  onChange={(e) => setRegForm({ ...regForm, namaSekolah: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold text-slate-700 mb-1">Kepala Sekolah</label>
-                <input
-                  type="text"
-                  value={regForm.kepalaSekolah}
-                  onChange={(e) => setRegForm({ ...regForm, kepalaSekolah: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none"
-                />
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-2.5 px-4 mt-1 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <UserPlus className="w-4 h-4" />
-              Daftar & Masuk Akun Guru
-            </button>
-          </form>
-        )}
-
-        {authTab === 'admin' && (
-          <form onSubmit={handleAdminSubmit} className="space-y-4">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
-              Khusus <strong>Administrator / Tim IT Sekolah</strong> untuk mengelola akun guru,
-              mengecek kata sandi, serta melakukan reset password.
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Username Admin
-              </label>
-              <input
-                type="text"
-                required
-                value={adminUser}
-                onChange={(e) => setAdminUser(e.target.value)}
-                placeholder="Masukkan username admin"
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-800 outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Kata Sandi Admin
-              </label>
-              <div className="relative">
-                <input
-                  type="password"
-                  required
-                  value={adminPass}
-                  onChange={(e) => setAdminPass(e.target.value)}
-                  placeholder="Masukkan kata sandi admin"
-                  className="w-full pl-3.5 pr-10 py-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-slate-800 outline-none"
-                />
-                <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-            <button
-              type="submit"
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
-              Masuk Panel Admin Sekolah
-            </button>
-          </form>
-        )}
-
-        <div className="mt-6 pt-4 border-t border-slate-100 text-center space-y-1">
-          <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
-            <ShieldCheck className="w-3.5 h-3.5 text-teal-600" />
-            <span>Data nilai & kunci jawaban terpisah aman pada masing-masing akun</span>
+            <p className="text-[11px] font-semibold text-teal-800">
+              Dibuat oleh Tim IT SDN Roham Raya • {APP_VERSION}
+            </p>
           </div>
-          <p className="text-[11px] font-semibold text-teal-800">
-            Dibuat oleh Tim IT SDN Roham Raya
-          </p>
         </div>
       </div>
     </div>
@@ -725,9 +998,14 @@ function AdminPanel({
                 <UserCog className="w-5 h-5" />
               </div>
               <div>
-                <h1 className="text-base sm:text-lg font-bold tracking-tight">
-                  Panel Administrator Akun Guru
-                </h1>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-base sm:text-lg font-bold tracking-tight">
+                    Panel Administrator Akun Guru
+                  </h1>
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 text-teal-100">
+                    {APP_VERSION}
+                  </span>
+                </div>
                 <p className="text-xs text-slate-300">
                   Manajemen Akun, Pemeriksaan & Reset Kata Sandi Guru • SDN Roham Raya
                 </p>
@@ -961,7 +1239,7 @@ function AdminPanel({
       )}
 
       <footer className="bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500">
-        Sistem Analisis Butir Soal & Hasil Ulangan •{' '}
+        Sistem Analisis Butir Soal & Hasil Ulangan ({APP_VERSION}) •{' '}
         <span className="font-semibold text-teal-800">Dibuat oleh Tim IT SDN Roham Raya</span>
       </footer>
     </div>
@@ -1280,13 +1558,16 @@ export default function App() {
   // Pencarian Siswa di Workspace
   const [studentSearch, setStudentSearch] = useState('');
 
-  // Modals
+  // Modals & Import Excel
   const [showNewMapelModal, setShowNewMapelModal] = useState(false);
   const [showImportExcelModal, setShowImportExcelModal] = useState(false);
+  const [importModalTab, setImportModalTab] = useState('file'); // 'file' | 'paste'
+  const [importMode, setImportMode] = useState('replace'); // 'replace' | 'append'
   const [deleteConfirmPkg, setDeleteConfirmPkg] = useState(null);
   const [pasteText, setPasteText] = useState('');
   const [notification, setNotification] = useState(null);
   const fileInputRef = useRef(null);
+  const excelStudentInputRef = useRef(null);
 
   // Guru yang sedang aktif login
   const currentTeacher = useMemo(() => {
@@ -1391,7 +1672,7 @@ export default function App() {
 
   const showToast = (message, type = 'success') => {
     setNotification({ message, type });
-    setTimeout(() => setNotification(null), 3500);
+    setTimeout(() => setNotification(null), 3800);
   };
 
   // Handler Login, Registrasi & Logout Guru
@@ -1573,6 +1854,306 @@ export default function App() {
   }, [packagesWithStats, activePackageId]);
 
   // ==========================================================================
+  // HANDLERS TEMPLATE EXCEL (.XLS / .CSV) & IMPORT DATA SISWA DARI EXCEL
+  // (Tanpa library eksternal agar bebas error kompilasi & langsung terbuka di Excel)
+  // ==========================================================================
+  const handleDownloadExcelTemplate = () => {
+    const numUraian = activePackage ? Number(activePackage.config.jumlahUraian) || 0 : 0;
+    const mapelTitle = activePackage ? activePackage.metadata.mataPelajaran : 'MATA PELAJARAN';
+    const kunciSample = activePackage?.config?.kunciJawaban || 'ABCDABCDABCDABCDABCD';
+
+    const headers = [
+      'No',
+      'Nama Peserta Didik',
+      'Jenis Kelamin (L/P)',
+      'Jawaban PG (Huruf A-E)',
+      'Skor Uraian 1',
+      'Skor Uraian 2',
+      'Skor Uraian 3',
+      'Skor Uraian 4',
+      'Skor Uraian 5',
+    ];
+
+    const existingRows =
+      activePackage && activePackage.students.length > 0
+        ? activePackage.students.map((s, idx) => [
+            idx + 1,
+            s.nama,
+            s.jk || 'L',
+            s.jawabanPG || '',
+            s.skorUraian?.[0] || 0,
+            s.skorUraian?.[1] || 0,
+            s.skorUraian?.[2] || 0,
+            s.skorUraian?.[3] || 0,
+            s.skorUraian?.[4] || 0,
+          ])
+        : [
+            [1, 'Ahmad Husayni', 'L', kunciSample, 0, 0, 0, 0, 0],
+            [2, 'Aulia Reyhana Zema', 'P', '', 0, 0, 0, 0, 0],
+            [3, 'Muhammad Yusuf', 'L', '', 0, 0, 0, 0, 0],
+          ];
+
+    const escapeXml = (val) =>
+      String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const buildXmlRow = (cells, isHeader = false) => {
+      const cellXml = cells
+        .map((cell) => {
+          const isNum = typeof cell === 'number' && !isHeader;
+          const typeAttr = isNum ? 'Number' : 'String';
+          const styleAttr = isHeader ? ' ss:StyleID="HeaderStyle"' : '';
+          return `<Cell${styleAttr}><Data ss:Type="${typeAttr}">${escapeXml(cell)}</Data></Cell>`;
+        })
+        .join('');
+      return `<Row>${cellXml}</Row>`;
+    };
+
+    const dataSheetRows = [
+      buildXmlRow(headers, true),
+      ...existingRows.map((r) => buildXmlRow(r, false)),
+    ].join('\n');
+
+    const guideLines = [
+      ['PETUNJUK PENGISIAN TEMPLATE DATA SISWA & JAWABAN'],
+      ['Aplikasi Analisis Butir Soal & Hasil Ulangan — SDN Roham Raya'],
+      ['1. Isi data siswa pada sheet "Data Siswa" mulai baris ke-2 (jangan ubah header baris ke-1).'],
+      ['2. Kolom "Nama Peserta Didik" wajib diisi nama lengkap siswa.'],
+      ['3. Kolom "Jenis Kelamin (L/P)" diisi huruf L (Laki-laki) atau P (Perempuan).'],
+      [`4. Kolom "Jawaban PG (Huruf A-E)" diisi huruf jawaban tanpa spasi (Contoh: ${kunciSample}).`],
+      [
+        numUraian > 0
+          ? `5. Paket ini memiliki ${numUraian} soal uraian. Isi nilai pada kolom Skor Uraian 1 s.d. ${numUraian}.`
+          : '5. Jika ujian tidak memiliki soal uraian, biarkan kolom Skor Uraian 1-5 bernilai 0.',
+      ],
+      ['6. Simpan file (atau Save As CSV / Excel), lalu klik tombol "Import Excel" di aplikasi.'],
+    ];
+    const guideSheetRows = guideLines.map((line, idx) => buildXmlRow(line, idx === 0)).join('\n');
+
+    const spreadsheetXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="HeaderStyle">
+   <Font ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#0F766E" ss:Pattern="Solid"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Data Siswa">
+  <Table>
+   <Column ss:Width="35"/>
+   <Column ss:Width="170"/>
+   <Column ss:Width="110"/>
+   <Column ss:Width="165"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="85"/>
+   <Column ss:Width="85"/>
+   ${dataSheetRows}
+  </Table>
+ </Worksheet>
+ <Worksheet ss:Name="Petunjuk Pengisian">
+  <Table>
+   <Column ss:Width="460"/>
+   ${guideSheetRows}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+    const blob = new Blob([spreadsheetXml], {
+      type: 'application/vnd.ms-excel;charset=utf-8;',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const safeMapel = mapelTitle.replace(/[^a-z0-9_-]/gi, '_');
+    link.href = url;
+    link.download = `Template_Input_Siswa_${safeMapel}.xls`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast('Template Excel (.xls) berhasil diunduh! Silakan buka dan isi di Microsoft Excel.');
+  };
+
+  const parseDelimitedLine = (line, delimiter) => {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        inQuotes = !inQuotes;
+      } else if (ch === delimiter && !inQuotes) {
+        result.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    result.push(current.trim());
+    return result;
+  };
+
+  const handleImportExcelFile = (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !activePackage) return;
+
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      try {
+        const rawText = String(evt.target.result || '');
+        if (!rawText.trim()) {
+          throw new Error('File yang dipilih kosong.');
+        }
+
+        let rows = [];
+
+        // 1. Cek apakah file berupa XML Spreadsheet (.xls template resmi) atau HTML table dari Excel
+        if (rawText.includes('<Workbook') || rawText.includes('<Row')) {
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(rawText, 'text/xml');
+          const worksheet = xmlDoc.getElementsByTagName('Worksheet')[0] || xmlDoc;
+          const xmlRows = Array.from(worksheet.getElementsByTagName('Row'));
+          rows = xmlRows.map((rowEl) => {
+            const cells = Array.from(rowEl.getElementsByTagName('Cell'));
+            const rowArr = [];
+            let colIdx = 0;
+            cells.forEach((cellEl) => {
+              const indexAttr = cellEl.getAttribute('ss:Index') || cellEl.getAttribute('Index');
+              if (indexAttr) {
+                colIdx = parseInt(indexAttr, 10) - 1;
+              }
+              const dataEl = cellEl.getElementsByTagName('Data')[0];
+              rowArr[colIdx] = dataEl ? dataEl.textContent || '' : cellEl.textContent || '';
+              colIdx++;
+            });
+            return rowArr;
+          });
+        } else if (rawText.includes('<table') || rawText.includes('<tr')) {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(rawText, 'text/html');
+          const trs = Array.from(htmlDoc.querySelectorAll('tr'));
+          rows = trs.map((tr) =>
+            Array.from(tr.querySelectorAll('td, th')).map((td) => td.textContent?.trim() || '')
+          );
+        } else {
+          // 2. Format CSV / TXT (pemisah titik koma, koma, atau tab)
+          const lines = rawText
+            .replace(/\r\n/g, '\n')
+            .split('\n')
+            .map((l) => l.trim())
+            .filter(Boolean);
+
+          if (lines.length === 0) {
+            throw new Error('Tidak ada baris data yang ditemukan.');
+          }
+
+          const sampleLine = lines[0];
+          const delimiter = sampleLine.includes('\t')
+            ? '\t'
+            : sampleLine.includes(';')
+            ? ';'
+            : ',';
+
+          rows = lines.map((line) => parseDelimitedLine(line, delimiter));
+        }
+
+        if (!rows || rows.length === 0) {
+          throw new Error('Tidak dapat membaca baris data dari file.');
+        }
+
+        const firstRowJoined = rows[0].map((c) => String(c || '').toLowerCase()).join(' ');
+        const hasHeader =
+          firstRowJoined.includes('nama') ||
+          firstRowJoined.includes('peserta') ||
+          firstRowJoined.includes('jawaban');
+
+        const dataRows = hasHeader ? rows.slice(1) : rows;
+        const parsedStudents = [];
+
+        dataRows.forEach((row) => {
+          if (!Array.isArray(row)) return;
+          const col0 = String(row[0] ?? '').trim();
+          const col1 = String(row[1] ?? '').trim();
+
+          const isFirstColNumber = /^\d+$/.test(col0) && col1.length > 0;
+          const nama = isFirstColNumber ? col1 : col0;
+          if (!nama) return;
+
+          const jkRaw = String(isFirstColNumber ? row[2] : row[1])
+            .trim()
+            .toUpperCase();
+          const jk = jkRaw === 'P' || jkRaw.startsWith('PEREMPUAN') ? 'P' : 'L';
+
+          const jawabanRaw = String(isFirstColNumber ? row[3] : row[2])
+            .trim()
+            .toUpperCase();
+          const jawabanPG = jawabanRaw.replace(/[^A-E?-]/g, '');
+
+          const startUraianIdx = isFirstColNumber ? 4 : 3;
+          const skorUraian = [0, 1, 2, 3, 4].map((offset) => {
+            const val = Number(row[startUraianIdx + offset]);
+            return Number.isFinite(val) && val >= 0 ? val : 0;
+          });
+
+          parsedStudents.push({
+            id: parsedStudents.length + 1,
+            nama,
+            jk,
+            jawabanPG,
+            skorUraian,
+          });
+        });
+
+        if (parsedStudents.length === 0) {
+          throw new Error(
+            'Tidak ditemukan baris nama peserta didik yang valid. Jika file disimpan sebagai .xlsx baru dari Excel, Anda juga bisa menyimpannya sebagai CSV atau langsung Copy-Paste di tab sebelah.'
+          );
+        }
+
+        updateActivePackage((pkg) => {
+          if (importMode === 'append') {
+            const maxId =
+              pkg.students.length > 0 ? Math.max(...pkg.students.map((s) => s.id)) : 0;
+            const appended = parsedStudents.map((s, idx) => ({
+              ...s,
+              id: maxId + idx + 1,
+            }));
+            return {
+              ...pkg,
+              students: [...pkg.students, ...appended],
+            };
+          }
+          return {
+            ...pkg,
+            students: parsedStudents,
+          };
+        });
+
+        setShowImportExcelModal(false);
+        showToast(
+          `Berhasil mengimpor ${parsedStudents.length} data siswa dari file "${file.name}"!`
+        );
+      } catch (err) {
+        console.error(err);
+        showToast(
+          err?.message || 'Gagal membaca file. Gunakan template resmi atau tab Copy-Paste.',
+          'error'
+        );
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  // ==========================================================================
   // HANDLERS DASHBOARD (CREATE, DUPLICATE, DELETE, BACKUP/RESTORE)
   // ==========================================================================
   const handleOpenWorkspace = (pkgId, tab = 'input') => {
@@ -1729,7 +2310,7 @@ export default function App() {
   // Backup data akun guru aktif ke JSON
   const handleExportJSONBackup = () => {
     const payload = {
-      app: 'Sistem Analisis Butir Soal Multi-Guru',
+      app: `Sistem Analisis Butir Soal Multi-Guru (${APP_VERSION})`,
       exportedAt: new Date().toISOString(),
       teacher: currentTeacher
         ? {
@@ -1937,10 +2518,15 @@ export default function App() {
       };
     });
 
-    updateActivePackage((pkg) => ({
-      ...pkg,
-      students: parsed,
-    }));
+    updateActivePackage((pkg) => {
+      if (importMode === 'append') {
+        const maxId = pkg.students.length > 0 ? Math.max(...pkg.students.map((s) => s.id)) : 0;
+        const appended = parsed.map((s, idx) => ({ ...s, id: maxId + idx + 1 }));
+        return { ...pkg, students: [...pkg.students, ...appended] };
+      }
+      return { ...pkg, students: parsed };
+    });
+
     setShowImportExcelModal(false);
     setPasteText('');
     showToast(`Berhasil mengimpor ${parsed.length} data siswa ke ${activePackage.metadata.mataPelajaran}.`);
@@ -2138,6 +2724,9 @@ export default function App() {
                         ? 'Dashboard Analisis Butir Soal'
                         : `Analisis: ${activePackage?.metadata.mataPelajaran}`}
                     </h1>
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-100 text-slate-700 border border-slate-200">
+                      {APP_VERSION}
+                    </span>
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                       <Check className="w-3 h-3" />
                       {lastSavedTime}
@@ -2217,12 +2806,26 @@ export default function App() {
                   </div>
 
                   <button
-                    onClick={() => setShowImportExcelModal(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition cursor-pointer"
+                    onClick={handleDownloadExcelTemplate}
+                    title="Unduh template file Excel (.xls) untuk mengisi data siswa"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition cursor-pointer"
                   >
-                    <Upload className="w-3.5 h-3.5 text-slate-500" />
-                    Tempel Excel
+                    <FileDown className="w-3.5 h-3.5 text-emerald-700" />
+                    Template Excel
                   </button>
+
+                  <button
+                    onClick={() => {
+                      setImportModalTab('file');
+                      setShowImportExcelModal(true);
+                    }}
+                    title="Import data siswa dari file Excel (.xls/.csv) atau tempel dari Excel"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-300 rounded-lg transition cursor-pointer"
+                  >
+                    <FileUp className="w-3.5 h-3.5 text-teal-700" />
+                    Import Excel
+                  </button>
+
                   <button
                     onClick={handleExportCSV}
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition cursor-pointer"
@@ -2230,6 +2833,7 @@ export default function App() {
                     <Download className="w-3.5 h-3.5 text-emerald-600" />
                     Unduh CSV
                   </button>
+
                   <button
                     onClick={handleLogout}
                     title="Keluar dari akun guru"
@@ -2408,14 +3012,15 @@ export default function App() {
                 </div>
                 <div>
                   <h2 className="text-sm font-bold">
-                    Tips Cepat: Gunakan Fitur &ldquo;Duplikat (Template Siswa)&rdquo;
+                    Baru di {APP_VERSION}: Unduh Template Excel & Import Data Siswa Otomatis!
                   </h2>
                   <p className="text-xs text-teal-100 mt-1 leading-relaxed">
-                    Untuk menganalisis mata pelajaran berikutnya (misalnya Matematika, Bahasa Indonesia,
-                    atau Pendidikan Pancasila) di kelas yang sama, klik tombol{' '}
-                    <strong className="text-white">Duplikat (Template Siswa)</strong> pada kartu di
-                    bawah. Daftar nama dan jenis kelamin siswa otomatis tersalin sehingga Anda cukup
-                    mengganti nama mata pelajaran, kunci jawaban, dan huruf jawaban siswa.
+                    Buka paket mata pelajaran pilihan Anda, lalu gunakan tombol{' '}
+                    <strong className="text-white">Template Excel</strong> untuk mengunduh format
+                    file Excel siap isi, kemudian unggah kembali lewat menu{' '}
+                    <strong className="text-white">Import Excel</strong>. Anda juga dapat memakai{' '}
+                    <strong className="text-white">Duplikat</strong> untuk menyalin daftar siswa
+                    antar mata pelajaran.
                   </p>
                 </div>
               </div>
@@ -2996,13 +3601,16 @@ export default function App() {
 
                 {/* TABEL INPUT JAWABAN SISWA */}
                 <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
-                  <div className="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="p-4 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                     <div>
                       <h3 className="text-base font-bold text-slate-900">
                         Daftar Jawaban & Perolehan Nilai Peserta Didik
                       </h3>
                       <p className="text-xs text-slate-500">
-                        Ketik langsung rangkaian huruf jawaban siswa (A–E). Panjang karakter ideal:{' '}
+                        Input manual di tabel bawah atau gunakan{' '}
+                        <span className="font-semibold text-emerald-700">Template Excel</span> &amp;{' '}
+                        <span className="font-semibold text-teal-700">Import Excel</span>. Panjang
+                        karakter ideal:{' '}
                         <span className="font-semibold text-teal-700">
                           {activePackage.stats.numItemsPG} karakter
                         </span>
@@ -3018,9 +3626,26 @@ export default function App() {
                           placeholder="Cari nama siswa..."
                           value={studentSearch}
                           onChange={(e) => setStudentSearch(e.target.value)}
-                          className="pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none w-48"
+                          className="pl-9 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-600 outline-none w-44"
                         />
                       </div>
+                      <button
+                        onClick={handleDownloadExcelTemplate}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg transition cursor-pointer"
+                      >
+                        <FileDown className="w-3.5 h-3.5" />
+                        Unduh Template Excel
+                      </button>
+                      <button
+                        onClick={() => {
+                          setImportModalTab('file');
+                          setShowImportExcelModal(true);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-300 rounded-lg transition cursor-pointer"
+                      >
+                        <FileUp className="w-3.5 h-3.5" />
+                        Import Data Siswa
+                      </button>
                       <button
                         onClick={handleAddStudent}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition cursor-pointer shadow-2xs"
@@ -4061,15 +4686,20 @@ export default function App() {
         )}
 
         {/* ==================================================================== */}
-        {/* MODAL 3: TEMPEL DATA SISWA DARI EXCEL                                */}
+        {/* MODAL 3: IMPORT DATA SISWA DARI FILE EXCEL (.XLSX/.CSV) & TEMPEL     */}
         {/* ==================================================================== */}
         {showImportExcelModal && (
           <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+            <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-bold text-slate-900">
-                  Tempel Data Siswa dari Excel / CSV
-                </h3>
+                <div>
+                  <h3 className="text-base font-bold text-slate-900">
+                    Import Data Siswa & Jawaban dari Excel
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Paket aktif: <strong>{activePackage?.metadata.mataPelajaran}</strong>
+                  </p>
+                </div>
                 <button
                   onClick={() => setShowImportExcelModal(false)}
                   className="text-slate-400 hover:text-slate-600 cursor-pointer"
@@ -4077,34 +4707,152 @@ export default function App() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <p className="text-xs text-slate-600 mb-3 leading-relaxed">
-                Salin (Copy) kolom dari Excel dengan urutan:{' '}
-                <code className="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
-                  Nama Siswa [Tab] L/P [Tab] Jawaban PG
-                </code>{' '}
-                lalu tempel di kotak bawah ini.
-              </p>
-              <textarea
-                rows={7}
-                value={pasteText}
-                onChange={(e) => setPasteText(e.target.value)}
-                placeholder={`Contoh:\nAhmad Husayni\tL\tABABABABABABAABABABA\nAulia Reyhana Zema\tP\tAABBBBABBBABBABABABA`}
-                className="w-full p-3 text-xs font-mono border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none mb-4"
-              />
-              <div className="flex justify-end gap-2">
+
+              {/* Langkah 1: Unduh Template Excel */}
+              <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="text-xs text-emerald-950">
+                  <div className="font-bold">Belum punya format Excel-nya?</div>
+                  <p className="text-[11px] text-emerald-800 mt-0.5">
+                    Unduh template resmi (.xls) berisi kolom No, Nama Siswa, L/P, Jawaban PG, dan
+                    Uraian.
+                  </p>
+                </div>
                 <button
-                  onClick={() => setShowImportExcelModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                  type="button"
+                  onClick={handleDownloadExcelTemplate}
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shrink-0 transition cursor-pointer shadow-2xs"
                 >
-                  Batal
-                </button>
-                <button
-                  onClick={handleImportPasteExcel}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer"
-                >
-                  Proses & Muat Data
+                  <FileDown className="w-4 h-4" />
+                  Unduh Template (.xls)
                 </button>
               </div>
+
+              {/* Pilihan Mode Import: Ganti Semua atau Tambahkan */}
+              <div className="mb-4 text-xs">
+                <label className="block font-semibold text-slate-700 mb-1.5">
+                  Mode Penggabungan Data:
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setImportMode('replace')}
+                    className={`py-2 px-3 rounded-lg border font-semibold text-left transition cursor-pointer ${
+                      importMode === 'replace'
+                        ? 'bg-teal-50 border-teal-600 text-teal-900'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div>Ganti Semua Data</div>
+                    <div className="text-[10px] font-normal opacity-80">
+                      Timpa daftar siswa saat ini
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setImportMode('append')}
+                    className={`py-2 px-3 rounded-lg border font-semibold text-left transition cursor-pointer ${
+                      importMode === 'append'
+                        ? 'bg-teal-50 border-teal-600 text-teal-900'
+                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div>Tambahkan ke Bawah</div>
+                    <div className="text-[10px] font-normal opacity-80">
+                      Pertahankan siswa yang sudah ada
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              {/* Switcher Tab Upload File Excel vs Copy-Paste */}
+              <div className="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-4 gap-1 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setImportModalTab('file')}
+                  className={`py-2 font-bold rounded-lg transition cursor-pointer ${
+                    importModalTab === 'file'
+                      ? 'bg-white text-teal-800 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Unggah File Excel (.xls / .csv)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImportModalTab('paste')}
+                  className={`py-2 font-bold rounded-lg transition cursor-pointer ${
+                    importModalTab === 'paste'
+                      ? 'bg-white text-teal-800 shadow-2xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  Copy–Paste dari Excel
+                </button>
+              </div>
+
+              {importModalTab === 'file' ? (
+                <div className="space-y-4">
+                  <input
+                    ref={excelStudentInputRef}
+                    type="file"
+                    accept=".xls,.csv,.txt,.xml"
+                    onChange={handleImportExcelFile}
+                    className="hidden"
+                  />
+                  <div
+                    onClick={() => excelStudentInputRef.current?.click()}
+                    className="border-2 border-dashed border-teal-300 hover:border-teal-600 bg-teal-50/30 hover:bg-teal-50/70 rounded-2xl p-8 text-center cursor-pointer transition"
+                  >
+                    <FileSpreadsheet className="w-10 h-10 text-teal-700 mx-auto mb-2" />
+                    <p className="text-sm font-bold text-slate-800">
+                      Klik di sini untuk memilih file Excel (.xls / .csv)
+                    </p>
+                    <p className="text-xs text-slate-500 mt-1">
+                      Mendukung file hasil pengisian Template Excel resmi maupun file CSV dari Excel
+                    </p>
+                  </div>
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setShowImportExcelModal(false)}
+                      className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                    Salin (Copy) kolom dari Excel dengan urutan:{' '}
+                    <code className="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">
+                      Nama Siswa [Tab] L/P [Tab] Jawaban PG
+                    </code>{' '}
+                    lalu tempel di kotak bawah ini.
+                  </p>
+                  <textarea
+                    rows={6}
+                    value={pasteText}
+                    onChange={(e) => setPasteText(e.target.value)}
+                    placeholder={`Contoh:\nAhmad Husayni\tL\tABABABABABABAABABABA\nAulia Reyhana Zema\tP\tAABBBBABBBABBABABABA`}
+                    className="w-full p-3 text-xs font-mono border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-600 outline-none mb-4"
+                  />
+                  <div className="flex justify-end gap-2">
+                    <button
+                      onClick={() => setShowImportExcelModal(false)}
+                      className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                    >
+                      Batal
+                    </button>
+                    <button
+                      onClick={handleImportPasteExcel}
+                      className="px-4 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg cursor-pointer"
+                    >
+                      Proses & Muat Data
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -4112,7 +4860,7 @@ export default function App() {
 
       {/* FOOTER IDENTITAS TIM IT SDN ROHAM RAYA */}
       <footer className="no-print bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500 mt-8">
-        Sistem Analisis Butir Soal & Hasil Ulangan •{' '}
+        Sistem Analisis Butir Soal & Hasil Ulangan ({APP_VERSION}) •{' '}
         <span className="font-semibold text-teal-800">Dibuat oleh Tim IT SDN Roham Raya</span>
       </footer>
     </div>
